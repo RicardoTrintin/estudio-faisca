@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>Conectando ao TikTok…</title>
+</head>
+<body>
+  <p>Conectando ao painel do Estúdio Faísca…</p>
+  <script>
+    // O TikTok só aceita retorno em HTTPS; o painel roda no PC do dono. Esta página só repassa os parâmetros do
+    // OAuth (code, state, erro) para o endereço fixo do painel local. Nada é guardado nem enviado a outro lugar.
+    var params = new URLSearchParams(location.search);
+    var repasse = new URLSearchParams();
+    ["code", "state", "scopes", "error", "error_description"].forEach(function (k) {
+      if (params.has(k)) repasse.set(k, params.get(k));
+    });
+    location.replace("http://localhost:3000/api/oauth/tiktok/callback?" + repasse.toString());
+  </script>
+</body>
+</html>
